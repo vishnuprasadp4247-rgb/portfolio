@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishnuprasad P - AI Developer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* ===== UPDATED ATTRACTIVE SOFTWARE DEVELOPER BACKGROUND ===== */
+        body {
+            background: linear-gradient(rgba(10, 15, 30, 0.88), rgba(5, 8, 22, 0.92)), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            line-height: 1.6;
+            padding-top: 80px; /* Space for fixed header */
+        }
+
+        /* Optional: add a subtle code-like pattern overlay for developer vibe */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(106, 17, 203, 0.08) 1px, transparent 1px);
+            background-size: 35px 35px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Fixed Header with Icons */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(8px);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            border-bottom: 1px solid rgba(106, 17, 203, 0.4);
+        }
+
+        .nav-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-icon {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            width: 70px;
+        }
+
+        .nav-icon:hover {
+            transform: translateY(-5px);
+        }
+
+        .nav-icon i {
+            font-size: 20px;
+            color: #6a11cb;
+            margin-bottom: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .nav-icon:hover i {
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+        }
+
+        .nav-icon span {
+            display: block;
+            font-size: 12px;
+            color: #ddd;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Home Section - Full Viewport Height */
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .profile-icon {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid #6a11cb;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            padding: 0;
+            box-shadow: 0 0 25px rgba(106, 17, 203, 0.5);
+        }
+
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            display: block;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .home-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin: 30px 0 20px;
+            color: #6a11cb;
+            text-align: center;
+            border-bottom: 2px solid #2575fc;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            color: #2575fc;
+        }
+
+        section {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            scroll-margin-top: 100px;
+            border: 1px solid rgba(106, 17, 203, 0.2);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        section:hover {
+            border-color: rgba(106, 17, 203, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .about-content, .experience-content, .projects-content, 
+        .contact-content, .education-content, 
+        .skills-content, .languages-content {
+            padding: 20px;
+        }
+
+        .experience-item, .project-item, .education-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #6a11cb;
+        }
+
+        .date {
+            color: #2575fc;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        li:before {
+            content: "•";
+            color: #6a11cb;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+            background: rgba(106, 17, 203, 0.2);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .contact-item i {
+            font-size: 24px;
+            color: #6a11cb;
+            margin-bottom: 10px;
+        }
+
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #2575fc;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        /* Scroll down indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 16px;
+            animation: bounce 2s infinite;
+            text-align: center;
+        }
+
+        .scroll-down i {
+            font-size: 28px;
+            display: block;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #6a11cb;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-20px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px;
+            }
+            
+            .nav-icons {
+                gap: 8px;
+            }
+            
+            .nav-icon {
+                width: 60px;
+            }
+            
+            .nav-icon i {
+                font-size: 18px;
+                width: 35px;
+                height: 35px;
+                line-height: 35px;
+            }
+            
+            .nav-icon span {
+                font-size: 11px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .home-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            section {
+                scroll-margin-top: 120px;
+            }
+            
+            .profile-icon {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Header with Navigation Icons -->
+    <div class="header">
+        <div class="nav-icons">
+            <div class="nav-icon" onclick="scrollToSection('home')">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-icon" onclick="scrollToSection('about')">
+                <i class="fas fa-user"></i>
+                <span>About</span>
+            </div>
+            <div class="nav-icon" onclick="scrollToSection('education')">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Education</span>
+            </div>
+            <div class="nav-icon" onclick="scrollToSection('skills')">
+                <i class="fas fa-tools"></i>
+                <span>Skills</span>
+            </div>
+            <div class="nav-icon" onclick="scrollToSection('experience')">
+                <i class="fas fa-briefcase"></i>
+                <span>Experience</span>
+            </div>
+            <div class="nav-icon" onclick="scrollToSection('projects')">
+                <i class="fas fa-project-diagram"></i>
+                <span>Projects</span>
+            </div>
+            <div class="nav-icon" onclick="scrollToSection('languages')">
+                <i class="fas fa-address-card"></i>
+                <span>LANGUAGES</span>
+            </div>
+            <div class="nav-icon" onclick="scrollToSection('contact')">
+                <i class="fas fa-address-card"></i>
+                <span>Contact</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Home Section - Full Viewport Height -->
+        <header id="home">
+            <div class="profile-icon">
+                <img src="profile.jpg" alt="Profile Photo">
+            </div>
+            <h1>VISHNUPRASAD P</h1>
+            <p class="home-subtitle"> AI Enthusiast | Developer</p>
+            
+            <!-- Scroll down indicator -->
+            <div class="scroll-down">
+                <i class="fas fa-chevron-down"></i>
+                <span>Scroll down to explore</span>
+            </div>
+        </header>
+
+        <section id="about">
+            <h2>ABOUT</h2>
+            <div class="about-content">
+                <p>Motivated and technically adept B.Tech Computer Science graduate  with strong analytical and communication
+skills, seeking an entry level opportunity in a reputable organization. Eager to learn,
+contribute, and grow while delivering high quality performance in a professional environment
+where achievements are recognized and rewarded.</p>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>EDUCATION</h2>
+            <div class="education-content">
+                <div class="education-item">
+                    <h3>MES COLLEGE OF ENGINEERING KUTTIPPURAM</h3>
+                    <p class="date">2022-2026</p>
+                    <p>Bachelor of Technology in Computer Science Engineering - CGPA : 8.03/10</p>
+                </div>
+                
+                <div class="education-item">
+                    <h3>THSS VATTAMKULAM</h3>
+                    <p class="date">2020-2022</p>
+                    <p>Higher Secondary Education - 85%</p>
+                </div>
+                <div class="education-item">
+                    <h3>THSS VATTAMKULAM</h3>      
+                    <p class="date">2020</p>
+                    <p>Tenth Grader - 80%</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>SKILLS</h2>
+            <div class="skills-content">
+                <div class="skills-grid">
+                    <div class="skill-item">Full Stack & Web : MERN Stack (React.js, Node.js, Express.js MongoDB), HTML, CSS, Bootstrap, RESTful APIs, Responsive Design, UI/UX Design</div>
+                    <div class="skill-item">Programming & Databases : C, Java, Python, JavaScript, MySQL</div>
+                    <div class="skill-item">Self Starter open to constructive Criticism, Quick Learner, Excellent Communication Skills</div>
+                    <div class="skill-item">Excellent Analytical and Decision Making Skill, Team Collaboration</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>WORK EXPERIENCE</h2>
+            <div class="experience-content">
+                <div class="experience-item">
+                    <h3>Artificial Intelligence Intern</h3>
+                    <p class="date">AUG 2024 - SEP 2024</p>
+                    <ul>
+                        <li>AI Intern at Xorizo Corp.</li>
+                        <li>Learned building machine learning models for predictive analytics in customer behavior.</li>
+                        <li>Gained experience in model evaluation techniques.</li>
+                        <li>Honed skills in problem solving and data visualization.</li>
+                    </ul>
+                    <h3>Placement Coordinator – MESCE</h3>
+                    <p class="date">2023-2026</p>
+                    <ul>
+                        <li>Coordinated campus placements and recruitment drives.</li>
+                        <li>Assisted in resume screening and interview scheduling.</li>
+                    </ul>
+                    <h3>Assistant Operations Lead – MATRICS, MESCE</h3>
+                    <p class="date">2025-2026</p>
+                    <ul>
+                        <li>Supported day-to-day operations by coordinating tasks, monitoring workflows, and ensuring timely completion of activities.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>PROJECTS</h2>
+            <div class="projects-content">
+                <div class="project-item">
+                    <h3>Code Vulnerability Detection Using Graph Neural Networks</h3>
+                    <p>Developed an advanced AI-powered code vulnerability detection system that integrates CodeBERT with Graph Attention Networks (GAT) to classify vulnerable and non-vulnerable C source code. To capture both structural and semantic relationships within programs, I transformed source code into multiple graph representations, including Control Flow Graphs (CFG), Data Flow Graphs (DFG), and Taint Flow Graphs. Leveraging PyTorch Geometric, transformer-based embeddings, and graph-based deep learning techniques, the system achieved significantly improved accuracy and F1-score on the Devign dataset, demonstrating the effectiveness of combining language models with graph neural networks for software security analysis.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Smart parking system using computer vision</h3>
+                    <p>The Smart Parking System uses AI-powered cameras, machine learning, and real-time data to improve parking space usage and reduce congestion. It includes Automatic Number Plate Recognition (ANPR) to help users easily find their vehicles and provides live updates on parking availability, including EV charging stations.</p>
+                    <p>The system enhances safety with dedicated zones for women featuring CCTV, good lighting, and emergency support. It also promotes eco-friendly travel by supporting electric vehicles and reducing fuel use. A centralized dashboard helps monitor and optimize parking, making the system efficient, inclusive, and ideal for smart cities.</p>
+                </div>
+                
+                <div class="project-item">
+                    <h3>Spotify's song genre segmentation</h3>
+                    <p>Designed a project focused on building a personalized playlist recommendation system that leverages advanced machine learning techniques to enhance user experience in music streaming. The system analyzes individual listening patterns, preferences, and contextual factors to generate tailored playlist suggestions that go beyond generic recommendations. By incorporating collaborative filtering, content-based filtering, and deep learning models, the system learns from both user behavior and song attributes to deliver highly relevant playlists. The goal is to create a dynamic recommendation engine that adapts to evolving tastes, ensuring users discover new tracks while enjoying familiar favorites.</p>
+                </div>
+                
+                <div class="project-item">
+                    <h3>Cardiovascular disease prediction</h3>
+                    <p>Developed a project aimed at predicting cardiovascular disease using modern machine learning techniques to support early detection and preventive healthcare. The system analyzes a dataset containing diverse health indicators such as age, blood pressure, cholesterol levels, and lifestyle factors, then applies classification models to identify individuals at risk. By experimenting with algorithms like logistic regression, random forests, and deep learning approaches, the project seeks to uncover meaningful patterns in medical data and improve prediction accuracy. The ultimate goal is to provide a reliable tool that assists healthcare professionals in risk assessment, enabling timely interventions and promoting better patient outcomes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="languages">
+            <h2>LANGUAGES</h2>
+            <div class="languages-content">
+                <div class="skills-grid">
+                    <div class="skill-item">English (Fluent)</div>
+                    <div class="skill-item">Malayalam (Fluent)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>CONTACT</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>9539680051</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p><a href="mailto:vishnuprasadp4247@gmail.com">vishnuprasadp4247@gmail.com</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Edappal, Malappuram</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <p><a href="https://www.linkedin.com/in/vishnuprasad-p-757b45334" target="_blank">LinkedIn Profile</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Vishnuprasad P. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Function to scroll to sections
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({behavior: "smooth"});
+            }
+        }
+
+        // Back to top button functionality
+        const backToTopButton = document.querySelector('.back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'flex';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+    </script>
+</body>
+</html>
